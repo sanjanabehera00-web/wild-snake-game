@@ -6,7 +6,9 @@ const ctx =
 canvas.getContext("2d");
 
 
-const box = 20;
+
+const box=20;
+
 
 
 let snake;
@@ -35,7 +37,6 @@ snake=[
 {x:160,y:200}
 
 ];
-
 
 
 rat=createRat();
@@ -76,34 +77,51 @@ document.addEventListener(
 function(e){
 
 
-if(e.key==="ArrowUp" &&
+mobileMove(
+e.key.replace("Arrow","").toUpperCase()
+);
+
+
+});
+
+
+
+
+
+
+
+
+function mobileMove(move){
+
+
+if(move==="UP" &&
 direction!=="DOWN")
 
 direction="UP";
 
 
 
-if(e.key==="ArrowDown" &&
+if(move==="DOWN" &&
 direction!=="UP")
 
 direction="DOWN";
 
 
 
-if(e.key==="ArrowLeft" &&
+if(move==="LEFT" &&
 direction!=="RIGHT")
 
 direction="LEFT";
 
 
 
-if(e.key==="ArrowRight" &&
+if(move==="RIGHT" &&
 direction!=="LEFT")
 
 direction="RIGHT";
 
 
-});
+}
 
 
 
@@ -144,7 +162,9 @@ head.x+=box;
 
 
 
-// wall
+
+// wall collision
+
 
 if(
 
@@ -167,30 +187,6 @@ return;
 
 
 
-// body collision
-
-for(let i=0;i<snake.length;i++){
-
-
-if(
-
-head.x===snake[i].x &&
-
-head.y===snake[i].y
-
-){
-
-gameOver();
-
-return;
-
-}
-
-
-}
-
-
-
 
 snake.unshift(head);
 
@@ -199,6 +195,7 @@ snake.unshift(head);
 
 
 // eat rat
+
 
 if(
 
@@ -228,6 +225,7 @@ snake.pop();
 
 
 }
+
 
 
 }
@@ -282,79 +280,30 @@ ctx.fillRect(
 
 
 
-// grid
+// rat
 
-ctx.strokeStyle="#10251a";
-
-
-for(let i=0;i<400;i+=20){
-
+ctx.fillStyle="#ccc";
 
 ctx.beginPath();
 
-ctx.moveTo(i,0);
-
-ctx.lineTo(i,400);
-
-ctx.stroke();
-
-
-
-ctx.beginPath();
-
-ctx.moveTo(0,i);
-
-ctx.lineTo(400,i);
-
-ctx.stroke();
-
-
-}
-
-
-
-
-
-
-
-drawRat(
-rat.x,
-rat.y
+ctx.arc(
+rat.x+10,
+rat.y+10,
+10,
+0,
+Math.PI*2
 );
 
-
-
-
-
-snake.forEach(
-(part,index)=>{
-
-
-drawSnake(
-
-part.x,
-
-part.y,
-
-index===0
-
-);
-
-
-});
-
-
-}
+ctx.fill();
 
 
 
 
 
+// snake
 
 
-
-function drawSnake(x,y,head){
-
+snake.forEach((part,index)=>{
 
 
 ctx.shadowColor="#7cff00";
@@ -362,13 +311,12 @@ ctx.shadowColor="#7cff00";
 ctx.shadowBlur=15;
 
 
-
-ctx.fillStyle=head
+ctx.fillStyle=
+index===0
 ?
-"#d8ff00"
+"#d7ff00"
 :
 "#34c759";
-
 
 
 ctx.beginPath();
@@ -376,9 +324,9 @@ ctx.beginPath();
 
 ctx.roundRect(
 
-x+1,
+part.x,
 
-y+1,
+part.y,
 
 18,
 
@@ -392,139 +340,15 @@ y+1,
 ctx.fill();
 
 
-
 ctx.shadowBlur=0;
 
 
 
+});
 
-if(head){
-
-
-ctx.fillStyle="black";
-
-
-ctx.beginPath();
-
-ctx.arc(
-x+7,
-y+7,
-2,
-0,
-Math.PI*2
-);
-
-ctx.fill();
-
-
-
-ctx.beginPath();
-
-ctx.arc(
-x+14,
-y+7,
-2,
-0,
-Math.PI*2
-);
-
-ctx.fill();
 
 
 }
-
-
-}
-
-
-
-
-
-
-
-
-
-function drawRat(x,y){
-
-
-ctx.fillStyle="#bcbcbc";
-
-
-ctx.beginPath();
-
-
-ctx.ellipse(
-
-x+10,
-
-y+12,
-
-12,
-
-8,
-
-0,
-
-0,
-
-Math.PI*2
-
-);
-
-
-ctx.fill();
-
-
-
-ctx.fillStyle="#ff8fa3";
-
-
-ctx.beginPath();
-
-ctx.arc(
-x+4,
-y+4,
-5,
-0,
-Math.PI*2
-);
-
-ctx.fill();
-
-
-
-ctx.beginPath();
-
-ctx.arc(
-x+17,
-y+4,
-5,
-0,
-Math.PI*2
-);
-
-ctx.fill();
-
-
-
-ctx.fillStyle="black";
-
-
-ctx.beginPath();
-
-ctx.arc(
-x+17,
-y+11,
-2,
-0,
-Math.PI*2
-);
-
-ctx.fill();
-
-
-}
-
 
 
 
@@ -558,7 +382,6 @@ document.getElementById("gameOver")
 
 
 
-
 document
 .getElementById("restart")
 .onclick=startGame;
@@ -568,7 +391,6 @@ document
 document
 .getElementById("playAgain")
 .onclick=startGame;
-
 
 
 
@@ -588,7 +410,7 @@ drawGame();
 }
 
 
-},300);
+},150);
 
 
 

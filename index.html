@@ -2,8 +2,11 @@
 <html>
 
 <head>
+
 <title>Wild Snake</title>
+
 <link rel="stylesheet" href="style.css">
+
 </head>
 
 
@@ -11,6 +14,7 @@
 
 
 <div class="game">
+
 
 <h1>🐍 WILD SNAKE</h1>
 
@@ -31,14 +35,47 @@ height="400">
 
 
 
-<button id="restart">
-RESTART
+<!-- MOBILE CONTROLS -->
+
+<div class="mobileControls">
+
+<button onclick="mobileMove('UP')">
+⬆️
 </button>
 
 
+<div>
+
+<button onclick="mobileMove('LEFT')">
+⬅️
+</button>
+
+
+<button onclick="mobileMove('DOWN')">
+⬇️
+</button>
+
+
+<button onclick="mobileMove('RIGHT')">
+➡️
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<button id="restart">
+
+RESTART
+
+</button>
+
 
 <p>
-⬅️ ⬆️ ⬇️ ➡️ Move Snake
+Arrow keys / Touch buttons
 </p>
 
 
@@ -46,7 +83,10 @@ RESTART
 
 
 
+
+
 <!-- GAME OVER POPUP -->
+
 
 <div id="gameOver">
 
@@ -82,11 +122,12 @@ PLAY AGAIN
 </button>
 
 
-
 </div>
 
 
 </div>
+
+
 
 
 
